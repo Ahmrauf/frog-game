@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://02uiqp1atn6p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8j0d"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sugp2"]
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=2103788052 groups=["hookable"]]
+collision_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1233341147]
+scale = Vector2(8.99, 8.99)
+shape = SubResource("RectangleShape2D_e8j0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=363985355 groups=["hookable"]]
+scale = Vector2(180.25, 180.25)
+texture = SubResource("CanvasTexture_sugp2")
