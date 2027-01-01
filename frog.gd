@@ -16,23 +16,32 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func _input(event):
-		if event is InputEventMouseButton and event.is_pressed() and is_on_floor:
-			var dir = (get_global_mouse_position() - global_position).normalized()
+		if event.is_action_pressed("Click"):
+			_spit_out_tongue(get_global_mouse_position())
+pass
+
+func _spit_out_tongue(target_pos: Vector2):
+	if is_on_floor:
+			var dir = (target_pos - global_position).normalized()
 			apply_central_impulse(dir * 600)
-		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed() and !is_on_floor:
+	elif !is_on_floor and !is_swinging:
 			hookPoint = get_global_mouse_position()
 			is_swinging = true
-		
-			
-			
-pass
+	elif !is_on_floor and is_swinging:
+			tongue.clear_points()
+			is_swinging = false
+	pass
+	
+func _get_back_tongue():
+	
+	pass
  
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if(is_swinging):
 		_update_tongue()
 		var dir = (hookPoint - global_position).normalized()
-		apply_central_force(dir * 1200)
+		apply_central_force(dir * 1500)
 	elif(!is_swinging):
 		tongue.clear_points()
 	
