@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="PackedScene" uid="uid://dd8c2epymiirf" path="res://frog.tscn" id="1_ig7tw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_e8j0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8j0d"]
+size = Vector2(26.10103, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lmmf"]
+size = Vector2(0.054199934, 3.8855953)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4t4uu"]
+size = Vector2(0.097390205, 4.005825)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip5aj"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4t4uu"]
+
+[node name="Main" type="Node2D" unique_id=1060054855]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1266517411]
+position = Vector2(571, 611)
+scale = Vector2(1180.8105, 182.98354)
+
+[node name="@Sprite2D@27150" type="Sprite2D" parent="StaticBody2D" unique_id=1708446154]
+texture = SubResource("CanvasTexture_e8j0d")
+
+[node name="@CollisionShape2D@27151" type="CollisionShape2D" parent="StaticBody2D" unique_id=520486807]
+position = Vector2(-0.000423491, 0)
+scale = Vector2(0.039018564, 0.05079539)
+shape = SubResource("RectangleShape2D_e8j0d")
+
+[node name="_CollisionShape2D_27151" type="CollisionShape2D" parent="StaticBody2D" unique_id=2080472316]
+position = Vector2(-0.023952454, -3.8145509)
+scale = Vector2(0.039018564, 0.05079539)
+shape = SubResource("RectangleShape2D_e8j0d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=923396787]
+position = Vector2(0.49626926, -1.3963002)
+shape = SubResource("RectangleShape2D_0lmmf")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1343428975]
+position = Vector2(-0.533955, -1.5493197)
+shape = SubResource("RectangleShape2D_4t4uu")
+
+[node name="Frog" parent="." unique_id=1658075078 instance=ExtResource("1_ig7tw")]
+position = Vector2(410, 400)
+
+[node name="Block" type="StaticBody2D" parent="." unique_id=206527831]
+position = Vector2(521, 119)
+scale = Vector2(-3.985235, 4.069447)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block" unique_id=1660886287]
+shape = SubResource("RectangleShape2D_ip5aj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Block" unique_id=1656070897]
+position = Vector2(0.49999952, -4.7683716e-07)
+scale = Vector2(21, 20)
+texture = SubResource("CanvasTexture_4t4uu")

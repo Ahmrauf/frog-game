@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dd8c2epymiirf"]
+
+[ext_resource type="Script" uid="uid://bela2mlfi7dto" path="res://frog.gd" id="1_6ekd3"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_whe2r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8j0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip5aj"]
+size = Vector2(20, 2)
+
+[node name="Frog" type="RigidBody2D" unique_id=1658075078]
+script = ExtResource("1_6ekd3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1520117617]
+modulate = Color(0, 0.6697573, 0.06899243, 1)
+scale = Vector2(0.8755127, 0.8748953)
+texture = ExtResource("1_whe2r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=682501261]
+scale = Vector2(5.6478972, 5.555542)
+shape = SubResource("RectangleShape2D_e8j0d")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=165752991]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=216196205]
+position = Vector2(0, 57)
+shape = SubResource("RectangleShape2D_ip5aj")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=304280636]
+default_color = Color(0.9951169, 0.31339377, 0.5641821, 1)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
